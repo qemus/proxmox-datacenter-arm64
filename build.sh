@@ -1005,7 +1005,7 @@ proxmox:
   commit: ${PROXMOX_GIT}
 EOF
 
-sed -i '/patch.crates-io/,/pxar/s/^#//' proxmox-datacenter-manager/Cargo.toml
+sed -i -E '/^\[patch\.crates-io\][[:space:]]*$/,/^[[:space:]]*\[/s/^#([[:space:]]*[[:alnum:]_-]+[[:space:]]*=[[:space:]]*\{[[:space:]]*path[[:space:]]*=)/\1/' proxmox-datacenter-manager/Cargo.toml
 sed -i '/\[patch.crates-io\]/a pbs-api-types = { path = "../proxmox/pbs-api-types" }' proxmox-datacenter-manager/Cargo.toml
 sed -i '/\[patch.crates-io\]/a pve-api-types = { path = "../proxmox/pve-api-types" }' proxmox-datacenter-manager/Cargo.toml
 sed -i '/\[patch.crates-io\]/a proxmox-base64 = { path = "../proxmox/proxmox-base64" }' proxmox-datacenter-manager/Cargo.toml
