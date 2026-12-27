@@ -1009,6 +1009,10 @@ sed -i -E '/^\[patch\.crates-io\][[:space:]]*$/,/^[[:space:]]*\[/s/^#([[:space:]
 sed -i '/\[patch.crates-io\]/a pbs-api-types = { path = "../proxmox/pbs-api-types" }' proxmox-datacenter-manager/Cargo.toml
 sed -i '/\[patch.crates-io\]/a pve-api-types = { path = "../proxmox/pve-api-types" }' proxmox-datacenter-manager/Cargo.toml
 sed -i '/\[patch.crates-io\]/a proxmox-base64 = { path = "../proxmox/proxmox-base64" }' proxmox-datacenter-manager/Cargo.toml
+if [ -f proxmox/proxmox-deb-version/Cargo.toml ] &&
+	! sed -n '/^\[patch\.crates-io\][[:space:]]*$/,/^\[/p' proxmox-datacenter-manager/Cargo.toml | grep -Eq '^[[:space:]]*proxmox-deb-version[[:space:]]*='; then
+	sed -i '/\[patch.crates-io\]/a proxmox-deb-version = { path = "../proxmox/proxmox-deb-version" }' proxmox-datacenter-manager/Cargo.toml
+fi
 sed -i '/\[patch.crates-io\]/a proxmox-disks = { path = "../proxmox/proxmox-disks" }' proxmox-datacenter-manager/Cargo.toml
 sed -i '/\[patch.crates-io\]/a proxmox-procfs = { path = "../proxmox/proxmox-procfs" }' proxmox-datacenter-manager/Cargo.toml
 sed -i '/\[patch.crates-io\]/a proxmox-rrd-api-types = { path = "../proxmox/proxmox-rrd-api-types" }' proxmox-datacenter-manager/Cargo.toml
